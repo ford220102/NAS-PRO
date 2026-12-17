@@ -1,35 +1,33 @@
-name: Build NAS-PRO ISO
+name: Build NAS-PRO Web UI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
-    
-    - name: Build app
-      run: |
-        npm ci
-        npm run build
-    
-    - name: Build ISO
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y xorriso squashfs-tools isolinux
-        sudo ./build-final.sh
-    
-    - name: Upload ISO
-      uses: actions/upload-artifact@v4
-      with:
-        name: nas-pro
-        path: nas-pro.iso
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npm run build
+      - name: Verify the browser entry point
+        run: test -s dist/index.html
+      - name: Upload web UI
+        uses: actions/upload-artifact@v4
+        with:
+          name: nas-pro-web-ui
+          path: dist/
+          if-no-files-found: error
