@@ -53,10 +53,12 @@ Po uruchomieniu:
 
 ---
 
-## 🌐 GitHub Actions (automatyczne ISO)
+## 🌐 GitHub Actions: pakiet webowy i obraz kiosk
 
-Push na `main` automatycznie buduje ISO.  
-Pobierz z zakładki **Actions → Artifacts**.
+- **Build NAS-PRO Web UI**: artefakt `nas-pro-web-ui` zawiera statyczne pliki aplikacji (m.in. `index.html` i `assets/`). Nie jest obrazem ISO ani instalatorem systemu.
+- **NAS-PRO v3 — Build ISO (Kiosk)**: oddzielny workflow buduje eksperymentalny obraz ISO. Zielony build nie potwierdza uruchomienia obrazu ani gotowości do wdrożenia.
+
+Artefakty są dostępne w **Actions → wybrany przebieg → Artifacts** dla zalogowanych użytkowników z dostępem do repozytorium i mogą wygasnąć. To nie są wydania z zakładki **Releases**.
 
 ---
 
